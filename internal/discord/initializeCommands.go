@@ -86,7 +86,7 @@ var GuildID string
 func InitializeCommands(discordBot *discordgo.Session) ([]*discordgo.ApplicationCommand, error) {
 	envGuildID, guildIDExists := os.LookupEnv(guildIDEnvKey)
 	if !guildIDExists {
-		log.Fatal("No Guild ID in .env file")
+		log.Fatal("GUILD_ID is not set")
 	}
 	GuildID = envGuildID
 

@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/joho/godotenv"
 	_ "github.com/tursodatabase/libsql-client-go/libsql"
 )
 
@@ -18,16 +17,11 @@ const (
 var db *sql.DB
 
 func InitDB() (*sql.DB, error) {
-	err := godotenv.Load()
-	if err != nil {
-		return db, err
-	}
-
 	tursoDBUrl, tursoDBUrlExists := os.LookupEnv(tursoDBEnvKey)
 	tursoAuthKey, tursoAuthKeyExists := os.LookupEnv(tursoAuthEnvKey)
 
 	if !tursoDBUrlExists || !tursoAuthKeyExists {
-		return db, errors.New("missing turso keys in .env file")
+		return db, errors.New("TURSO_DATABASE_URL or TURSO_AUTH_TOKEN is not set")
 	}
 
 	url := fmt.Sprintf("%v?authToken=%v", tursoDBUrl, tursoAuthKey)

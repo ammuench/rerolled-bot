@@ -1,0 +1,6 @@
+.git
+.env
+rerolled-bot
+tmp/
+Dockerfile
+.dockerignore
