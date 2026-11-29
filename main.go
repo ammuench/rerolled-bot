@@ -1,7 +1,9 @@
 package main
 
 import (
+	"errors"
 	"fmt"
+	"io/fs"
 	"log"
 	"os"
 	"os/signal"
@@ -21,14 +23,14 @@ const (
 var GuildID string = ""
 
 func main() {
-	err := godotenv.Load()
-	if err != nil {
-		log.Fatal("Unable to load .env file")
+	// .env is optional: in a container the env vars come from the host.
+	if err := godotenv.Load(); err != nil && !errors.Is(err, fs.ErrNotExist) {
+		log.Fatal("Unable to load .env file: ", err)
 	}
 
 	discordBotKey, dbKeyExists := os.LookupEnv(discordBotEnvKey)
 	if !dbKeyExists {
-		log.Fatal("No Discord Bot Key in .env file")
+		log.Fatal("DISCORD_BOT_KEY is not set")
 	}
 
 	tursoDBInstance, err := db.InitDB()
